@@ -361,7 +361,7 @@
   "mb": {
     "regions": {
       "European": {
-        "total": 452,
+        "total": 467,
         "makes": {
           "Rolls-Royce": 16,
           "Peugeot": 4,
@@ -374,6 +374,7 @@
           "Jaguar": 27,
           "MG": 7,
           "Land Rover": 28,
+          "Citroën": 12,
           "Porsche": 37,
           "Aston Martin": 8,
           "BMW": 47,
@@ -392,11 +393,13 @@
           "De Tomaso": 1,
           "Koenigsegg": 1,
           "Lancia": 2,
-          "Lotus": 8
+          "Lotus": 8,
+          "Saab": 2,
+          "Smart": 1
         }
       },
       "American": {
-        "total": 502,
+        "total": 503,
         "makes": {
           "Ford": 185,
           "Cadillac": 21,
@@ -416,11 +419,12 @@
           "Pontiac": 18,
           "Chrysler": 5,
           "Tesla": 11,
-          "Hummer": 4
+          "Hummer": 4,
+          "AM General": 1
         }
       },
       "Japanese": {
-        "total": 121,
+        "total": 124,
         "makes": {
           "Nissan": 23,
           "Honda": 18,
@@ -430,6 +434,8 @@
           "Datsun": 7,
           "Subaru": 9,
           "Lexus": 8,
+          "Infiniti": 2,
+          "Scion": 1,
           "Suzuki": 1
         }
       },
@@ -525,6 +531,7 @@
         "makes": {
           "Chevrolet": 9,
           "Ford": 7,
+          "Citroën": 1,
           "Buick": 2,
           "Bentley": 1,
           "Cadillac": 3,
@@ -575,6 +582,7 @@
         "total": 36,
         "makes": {
           "AMC": 1,
+          "Citroën": 1,
           "Ford": 6,
           "Honda": 2,
           "Oldsmobile": 1,
@@ -642,7 +650,7 @@
   "mj": {
     "regions": {
       "European": {
-        "total": 312,
+        "total": 342,
         "makes": {
           "Porsche": 27,
           "Alfa Romeo": 7,
@@ -652,6 +660,7 @@
           "Bentley": 1,
           "BMW": 26,
           "Bugatti": 1,
+          "Citroën": 29,
           "Maserati": 1,
           "Volvo": 21,
           "Lotus": 2,
@@ -668,6 +677,7 @@
           "Peugeot": 26,
           "Volkswagen": 26,
           "Rolls-Royce": 1,
+          "Saab": 1,
           "Triumph": 1
         }
       },
@@ -689,10 +699,11 @@
         }
       },
       "Japanese": {
-        "total": 67,
+        "total": 68,
         "makes": {
           "Datsun": 2,
           "Honda": 9,
+          "Infiniti": 1,
           "Lexus": 1,
           "Mazda": 1,
           "Mitsubishi": 6,

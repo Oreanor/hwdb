@@ -10195,7 +10195,12 @@
         "Sr": "Racing Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4"
+    }
   },
   {
     "lnk": "Cadbury's",
@@ -17287,7 +17292,12 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën DS"
+    }
   },
   {
     "lnk": "Citroën_2CV",
@@ -17516,7 +17526,12 @@
         "id": "78426",
         "Sr": "French Touch Deluxe Cars"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën 2CV"
+    }
   },
   {
     "lnk": "Citroën_Acadiane",
@@ -17614,7 +17629,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_BX_4_TC",
@@ -17668,7 +17687,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_C1",
@@ -17863,7 +17886,11 @@
         "Sr": "Single Asst.",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_C2_Andros",
@@ -17939,7 +17966,11 @@
         "Sr": "Racing Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_C2_Street",
@@ -17971,7 +18002,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_C3_Pluriel",
@@ -18116,7 +18151,12 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C3"
+    }
   },
   {
     "lnk": "Citroën_C3_WRC",
@@ -18137,7 +18177,12 @@
         "Sr": "WRC Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C3"
+    }
   },
   {
     "lnk": "Citroën_C3_(2001)",
@@ -18325,7 +18370,12 @@
         "Sr": "Single Asst.",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C3"
+    }
   },
   {
     "lnk": "Citroën_C3_(2017)",
@@ -18421,7 +18471,12 @@
         "Sr": "Street Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C3"
+    }
   },
   {
     "lnk": "Citroën_C4_Cactus",
@@ -18585,7 +18640,12 @@
         "Sr": "S.O.S. Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4"
+    }
   },
   {
     "lnk": "Citroën_C4_Coupé",
@@ -18763,7 +18823,12 @@
         "Sr": "Majorette 50 Years Car Pack",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4"
+    }
   },
   {
     "lnk": "Citroën_C4_WRC",
@@ -18889,7 +18954,12 @@
         "Sr": "Racing Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4"
+    }
   },
   {
     "lnk": "Citroën_C5",
@@ -19001,7 +19071,11 @@
         "Sr": "Single Asst.",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_CX",
@@ -19161,7 +19235,11 @@
         "Sr": "Globe Toys",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_C_Crosser",
@@ -19300,7 +19378,11 @@
         "Sr": "Street Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_DS",
@@ -19483,7 +19565,12 @@
         "Sr": "Vintage Premium Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën DS"
+    }
   },
   {
     "lnk": "Citroën_DS3_WRC",
@@ -19593,7 +19680,11 @@
         "Sr": "Racing Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_DS4",
@@ -19689,7 +19780,11 @@
         "Sr": "Limited Edition 2",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_DS_21_Ambulance",
@@ -19871,7 +19966,12 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën DS"
+    }
   },
   {
     "lnk": "Citroën_Dyane_Raid",
@@ -20260,7 +20360,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_GS",
@@ -20491,7 +20595,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_GS_Camargue",
@@ -21499,7 +21607,11 @@
         "Sr": "Globe Toys",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_HY",
@@ -21594,7 +21706,11 @@
         "Sr": "Care Bear",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_Nemo",
@@ -21698,7 +21814,11 @@
         "Sr": "Single Asst",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_SM_Maserati",
@@ -23094,7 +23214,11 @@
         "Sr": "majopub",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroën_Xsara_WRC",
@@ -23175,7 +23299,12 @@
         "Sr": "Racing Cars",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën Xsara"
+    }
   },
   {
     "lnk": "City_2_pieces_set",
@@ -48172,7 +48301,11 @@
         "Sr": "Vision Gran Turismo",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Infiniti",
+      "rg": "Japanese"
+    }
   },
   {
     "lnk": "Inflatable_Boat_Trailer",
@@ -129856,7 +129989,11 @@
         "Sr": "200 serie",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Saab",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Sailboat_(1982)",

@@ -4968,6 +4968,8 @@
       }
     ],
     "tags": {
+      "mk": "Citroën",
+      "rg": "European",
       "th": [
         "1950s"
       ],
@@ -15169,6 +15171,9 @@
       }
     ],
     "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën 2CV",
       "th": [
         "1970s"
       ],
@@ -32514,6 +32519,8 @@
       }
     ],
     "tags": {
+      "mk": "Citroën",
+      "rg": "European",
       "yr": 2021
     }
   },
@@ -33398,6 +33405,8 @@
       }
     ],
     "tags": {
+      "mk": "Infiniti",
+      "rg": "Japanese",
       "yr": 2022
     }
   },
@@ -34344,6 +34353,9 @@
       }
     ],
     "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4",
       "yr": 2023
     }
   },
@@ -34386,6 +34398,9 @@
       }
     ],
     "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën C4",
       "yr": 2023
     }
   },
@@ -77106,7 +77121,11 @@
         "id": "57015",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroen_CX",
@@ -77249,7 +77268,11 @@
         "id": "57024",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroen_DS19",
@@ -77267,7 +77290,11 @@
         "id": "57025",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroen_DS_-_1968",
@@ -77514,7 +77541,12 @@
         "id": "57040",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European",
+      "md": "Citroën DS"
+    }
   },
   {
     "lnk": "Citroen_H-Type_Integral_Van",
@@ -77541,7 +77573,11 @@
         "id": "57042",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroen_S.M.",
@@ -77619,7 +77655,11 @@
         "id": "57047",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Citroen_S.M._(K-33)",
@@ -77640,7 +77680,11 @@
         "id": "57048",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Citroën",
+      "rg": "European"
+    }
   },
   {
     "lnk": "City_Bus",
@@ -134053,7 +134097,12 @@
         "id": "60705",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "AM General",
+      "rg": "American",
+      "md": "AM General Humvee"
+    }
   },
   {
     "lnk": "Huski-Patrol",
@@ -136879,7 +136928,11 @@
         "id": "60909",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Infiniti",
+      "rg": "Japanese"
+    }
   },
   {
     "lnk": "Inflatable_on_Trailer",
@@ -276729,7 +276782,11 @@
         "id": "73625",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Saab",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Saab_Sonett_III",
@@ -276778,7 +276835,11 @@
         "id": "73628",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Saab",
+      "rg": "European"
+    }
   },
   {
     "lnk": "Sahara_Survivor",
@@ -279190,7 +279251,12 @@
         "id": "73780",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Scion",
+      "rg": "Japanese",
+      "md": "Scion xB"
+    }
   },
   {
     "lnk": "Scissors_Truck",
@@ -284708,7 +284774,12 @@
         "id": "74141",
         "p": "t"
       }
-    ]
+    ],
+    "tags": {
+      "mk": "Smart",
+      "rg": "European",
+      "md": "Smart Fortwo"
+    }
   },
   {
     "lnk": "Snack_Truck_(MB385)",
