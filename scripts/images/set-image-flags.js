@@ -9,7 +9,7 @@
  *
  * Writes data/<brand>.json in place (backup to scripts/output/).
  *
- * Usage: node scripts/images/set-image-flags.js <hw|mb|mj|we>
+ * Usage: node scripts/images/set-image-flags.js <hw|mb|mj|ma|we>
  */
 
 const fs = require('fs');
@@ -18,7 +18,7 @@ const { getBrand } = require('../lib/brands');
 
 const brand = getBrand(process.argv[2] || 'hw');
 const DB = brand.dataFile;
-const WEBP = path.join('images', 'webp2', brand.key === 'hw' ? '' : brand.key);
+const WEBP = path.join('images', brand.key);
 const BACKUP = path.join('scripts', 'output', `${brand.key}.pre-imageflags.json`);
 
 if (!fs.existsSync(WEBP)) {

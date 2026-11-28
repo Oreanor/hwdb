@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const API = 'https://hotwheels.fandom.com/api.php';
-const HEADERS = { 'User-Agent': 'HWDB-collection-sync/1.0 (personal research; oreanor@gmail.com)' };
+const HEADERS = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 const SLEEP_MS = 400;
 const BATCH = 50;
 const MIN_YEAR = 1968;

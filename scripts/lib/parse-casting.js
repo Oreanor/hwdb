@@ -17,7 +17,7 @@
 
 const { getBrand } = require('./brands');
 const HW = getBrand('hw'); // default brand keeps every existing caller unchanged
-const HEADERS = { 'User-Agent': 'HWDB-collection-sync/1.0 (personal research; oreanor@gmail.com)' };
+const HEADERS = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 
 // Wiki header keyword -> our key. Order matters: the specific "X Color" columns
 // must be caught before the bare "Color" -> c rule.
@@ -37,8 +37,8 @@ const HEADER_RULES = [
   [/col\.?\s*#|^\s*#|number/i, 'N'],
 ];
 
-function mapHeader(label) {
-  for (const [re, key] of HEADER_RULES) if (re.test(label)) return key;
+function mapHeader(label, brand = HW) {
+  for (const [re, key] of [...(brand.extraHeaderRules || []), ...HEADER_RULES]) if (re.test(label)) return key;
   return '__extra__'; // named column we have no slot for -> folded into Nt
 }
 
@@ -217,10 +217,60 @@ function splitParams(s) {
   return out;
 }
 
+// File-name key tolerant of wiki spelling: "65px-Wheel007_-_6915bf.jpg" ==
+// "Wheel007 - 6915bf.jpg".
+const normFile = (f) => f.replace(/^\d+px-/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// A wheel-key page (Wheel image | Name | ...) -> { normalized file: name }.
+// Placeholder images are left out: several wheels share "Image Not Available".
+function parseWheelTypes(wikitext) {
+  const map = {};
+  const re = /\{\|[\s\S]*?\n\|\}/g;
+  let tm;
+  while ((tm = re.exec(wikitext)) !== null) {
+    const { headers, rows } = parseTable(tm[0]);
+    const wi = headers.findIndex((h) => /^wheel$/i.test(h));
+    const ni = headers.findIndex((h) => /^name$/i.test(h));
+    const vi = headers.findIndex((h) => /^variant$/i.test(h));
+    const vni = headers.findIndex((h) => /variant name/i.test(h));
+    if (wi < 0 || ni < 0) continue;
+    for (const row of rows) {
+      const name = cleanCell(row[ni] || '').text;
+      if (!name) continue;
+      const add = (cell, label) => {
+        const { photo } = cleanCell(cell || '');
+        if (photo && !/not[\s_]*available/i.test(photo) && !map[normFile(photo)]) map[normFile(photo)] = label;
+      };
+      // A variant image names "<wheel> (<variant>)" unless the variant is just "Stock".
+      const variant = vni >= 0 ? cleanCell(row[vni] || '').text : '';
+      if (vi >= 0) add(row[vi], variant && !/^stock$/i.test(variant) ? `${name} (${variant})` : name);
+      add(row[wi], name);
+    }
+  }
+  return map;
+}
+
+// The {{casting|...}} infobox body (as m[1]), brace-balanced so nested
+// templates like name={{PAGENAME}} don't cut it short. Null if absent.
+function castingInfobox(wikitext) {
+  const start = /\{\{\s*casting\s*\|/i.exec(wikitext);
+  if (!start) return null;
+  let depth = 0;
+  for (let i = start.index; i < wikitext.length - 1; i++) {
+    const two = wikitext.slice(i, i + 2);
+    if (two === '{{') { depth++; i++; }
+    else if (two === '}}') {
+      depth--; i++;
+      if (depth === 0) return [null, wikitext.slice(start.index + start[0].length, i - 1)];
+    }
+  }
+  return null;
+}
+
 function parseCasting(wikitext, brand = HW) {
   // top-level info from the {{casting|...}} infobox
   const info = {};
-  const m = /\{\{casting\s*\|([\s\S]*?)\}\}/i.exec(wikitext);
+  const m = castingInfobox(wikitext);
   if (m) {
     for (const field of splitParams(m[1])) {
       const eq = field.indexOf('=');
@@ -245,7 +295,7 @@ function parseCasting(wikitext, brand = HW) {
     // "Roof Color" both look like color), keep the first and fold the rest into Nt.
     const used = new Set();
     const keys = headers.map((h) => {
-      let k = mapHeader(h);
+      let k = mapHeader(h, brand);
       if (k !== '__photo__' && k !== '__extra__') {
         if (used.has(k)) k = '__extra__';
         else used.add(k);
@@ -265,7 +315,11 @@ function parseCasting(wikitext, brand = HW) {
       const extras = [];
       row.forEach((cellRaw, i) => {
         const key = keys[i];
-        const { text, photo } = cleanCell(cellRaw);
+        const cleaned = cleanCell(cellRaw);
+        const { photo } = cleaned;
+        let { text } = cleaned;
+        // Wheel shown only as a picture -> its name from the brand's wheel key.
+        if (key === 'Wh' && !text && photo && brand.wheelMap) text = brand.wheelMap[normFile(photo)] || '';
         if (key === '__photo__') {
           if (photo) rec._img = photo; // wiki File: name, used by the image fetcher
           return;
@@ -289,7 +343,25 @@ function parseCasting(wikitext, brand = HW) {
           delete rec.y;
         }
       }
-      if (rec.y || rec.N) variants.push(rec);
+      // "N/A", "?", "Unknown", a repeated "Year" header: no year. Approximate
+      // years ("c2000", "early '10s") keep their digits, so they stay.
+      if (rec.y && !/\d/.test(rec.y)) delete rec.y;
+      if (rec.y || rec.N || (brand.keepYearlessRows && (rec.c || rec.Sr))) variants.push(rec);
+    }
+  }
+
+  if (brand.requireCastingInfobox && !m) variants.length = 0;
+  if (brand.infoboxFallback && m && variants.length === 0) {
+    const year = /\b(19[5-9]\d|20[0-3]\d)\b/.exec(cleanCell(info.years || '').text);
+    const image = (info.image || '').replace(/^(?:File|Image):/i, '').trim();
+    if (year || (image && !/not[\s_]*available/i.test(image))) {
+      const rec = year ? { y: year[1] } : {};
+      const series = cleanCell(info.series || '').text.replace(/\.$/, '');
+      const num = cleanCell(info.number || '').text;
+      if (series) rec.Sr = series;
+      if (num && !/unknown|n\/a/i.test(num)) rec.Tn = num;
+      if (image) rec._img = image;
+      variants.push(rec);
     }
   }
 
@@ -340,4 +412,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { fetchWikitext, parseCasting, extractDescription };
+module.exports = { fetchWikitext, parseCasting, parseWheelTypes, extractDescription };

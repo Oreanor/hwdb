@@ -109,7 +109,7 @@ type CarDataItem = {
 
 Variant images are read from `NEXT_IMG_BASE`: `<base>/<brand>/<id>.webp`
 (full size) and `<base>/<brand>/preview/<id>.webp` (~320px preview), where
-`<brand>` is `hw`, `mb`, `mj` or `we` — the same layout as the local `images/` folder.
+`<brand>` is `hw`, `mb`, `mj`, `ma` or `we` — the same layout as the local `images/` folder.
 
 ### Maintenance scripts
 

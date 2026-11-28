@@ -16,6 +16,12 @@
  *   tableRequiresWikitableClass
  *            HW/Matchbox version tables carry class="wikitable"; Majorette's
  *            tables don't, so its table detection must not require the class.
+ *   extraHeaderRules
+ *            optional [regex, key] pairs checked before the shared header rules.
+ *   requireCastingInfobox
+ *            pages without a {{casting}} infobox parse to 0 variants.
+ *   infoboxFallback
+ *            a casting with no versions table gets one variant from its infobox.
  */
 
 const BRANDS = {
@@ -42,6 +48,27 @@ const BRANDS = {
     wiki: 'https://majorette-model-cars.fandom.com/wiki/',
     dataFile: 'data/mj.json',
     tableRequiresWikitableClass: false,
+  },
+  ma: {
+    key: 'ma',
+    name: 'Maisto',
+    api: 'https://maisto.fandom.com/api.php',
+    wiki: 'https://maisto.fandom.com/wiki/',
+    dataFile: 'data/ma.json',
+    // ~6% of Maisto version tables are plain border="1" tables (no wikitable
+    // class); the Year+Color guard keeps the loose match to versions tables.
+    tableRequiresWikitableClass: false,
+    // Maisto tables label the item number "Card #" (-> toy number, not Nt).
+    extraHeaderRules: [[/card\s*#|card\s*no/i, 'Tn']],
+    // Only pages with a {{casting}} infobox are castings (skips series/list
+    // pages); infobox-only castings (no versions table, ~115 pages) become a
+    // single variant from the infobox's years/series/number/image.
+    requireCastingInfobox: true,
+    infoboxFallback: true,
+    // Many Maisto rows leave Year blank but are real versions (color, series).
+    keepYearlessRows: true,
+    // Wheel Type cells are pictures; this page maps each picture to a name.
+    wheelTypesPage: 'Maisto_Wheel_Types',
   },
   // Welly is a manufacturer catalog (HTML), not a Fandom wiki — scraped by
   // scripts/sync/scrape-welly.js; only dataFile is used by the shared pipeline.

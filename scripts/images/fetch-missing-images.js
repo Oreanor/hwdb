@@ -21,7 +21,7 @@ const sharp = require('sharp');
 const { fetchWikitext, parseCasting } = require('../lib/parse-casting');
 
 const API = 'https://hotwheels.fandom.com/api.php';
-const HEADERS = { 'User-Agent': 'HWDB-collection-sync/1.0 (personal research; oreanor@gmail.com)' };
+const HEADERS = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 const SLEEP_MS = 700;
 const MAX = 800;
 const QUALITY = 80;

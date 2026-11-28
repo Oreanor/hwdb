@@ -20,7 +20,7 @@ const path = require('path');
 const DB = path.join('data', 'hw.json'); // browse tags are embedded on castings
 const OUT = path.join('scripts', 'output', 'model-year-proposals-v2.json');
 const PROG = path.join('scripts', 'output', 'model-year-v2-progress.json');
-const H = { 'User-Agent': 'HWDB-research/1.0 (personal research; oreanor@gmail.com)' };
+const H = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 const SLEEP_MS = 400;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -18,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = 'https://www.wellydiecast.com';
-const HEADERS = { 'User-Agent': 'Mozilla/5.0 (personal research; oreanor@gmail.com)' };
+const HEADERS = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 const SCALE = /1:60/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -8,7 +8,7 @@
  * with the same header-driven parser.
  *
  * Usage:
- *   node scripts/sync/scrape-brand.js <hw|mb|mj> <slug> [slug...]
+ *   node scripts/sync/scrape-brand.js <hw|mb|mj|ma> <slug> [slug...]
  *   node scripts/sync/scrape-brand.js mb Mustang_Fastback "Mustang Cobra"
  *   node scripts/sync/scrape-brand.js mj --discover 20   # scrape 20 real pages
  */
@@ -16,9 +16,9 @@
 const fs = require('fs');
 const path = require('path');
 const { getBrand } = require('../lib/brands');
-const { fetchWikitext, parseCasting } = require('../lib/parse-casting');
+const { fetchWikitext, parseCasting, parseWheelTypes } = require('../lib/parse-casting');
 
-const HEADERS = { 'User-Agent': 'HWDB-research/1.0 (oreanor@gmail.com)' };
+const HEADERS = { 'User-Agent': process.env.HWDB_UA || 'HWDB-research/1.0' };
 
 // Pull the first `n` content-namespace page titles from a brand's wiki. A
 // rough way to sample castings without a curated title list; non-casting pages
@@ -27,7 +27,7 @@ async function discoverPages(brand, limit) {
   const titles = [];
   let cont;
   do {
-    const params = { action: 'query', list: 'allpages', apnamespace: '0', aplimit: '500', format: 'json' };
+    const params = { action: 'query', list: 'allpages', apnamespace: '0', apfilterredir: 'nonredirects', aplimit: '500', format: 'json' };
     if (cont) params.apcontinue = cont;
     const res = await fetch(`${brand.api}?${new URLSearchParams(params)}`, { headers: HEADERS });
     if (!res.ok) throw new Error(`allpages API ${res.status}`);
@@ -39,13 +39,31 @@ async function discoverPages(brand, limit) {
   return titles;
 }
 
+// Per-slug output file. Wikis have case-only twins ("Honda s2000" / "Honda
+// S2000") that share a name on case-insensitive filesystems, so a taken name
+// (held by another slug) gets a short hash of the slug appended.
+function outPathFor(outDir, slug) {
+  const base = path.join(outDir, slug.replace(/[^A-Za-z0-9_-]/g, '_'));
+  const plain = `${base}.json`;
+  if (!fs.existsSync(plain)) return plain;
+  try {
+    if (JSON.parse(fs.readFileSync(plain, 'utf8')).lnk === slug) return plain;
+  } catch { /* unreadable: treat as taken */ }
+  const hash = require('crypto').createHash('sha1').update(slug).digest('hex').slice(0, 8);
+  return `${base}_${hash}.json`;
+}
+
 async function main() {
   const [brandKey, ...rest] = process.argv.slice(2);
   if (!brandKey || rest.length === 0) {
     console.error('usage: node scripts/sync/scrape-brand.js <hw|mb|mj> <slug...> | --discover <N>');
     process.exit(1);
   }
-  const brand = getBrand(brandKey);
+  const brand = { ...getBrand(brandKey) };
+  if (brand.wheelTypesPage) {
+    brand.wheelMap = parseWheelTypes(await fetchWikitext(brand.wheelTypesPage, brand));
+    console.log(`wheel key: ${Object.keys(brand.wheelMap).length} wheel pictures named`);
+  }
   const slugs = rest[0] === '--discover'
     ? await discoverPages(brand, rest[1] === 'all' ? 'all' : Number(rest[1] || 20))
     : rest;
@@ -54,7 +72,7 @@ async function main() {
 
   let ok = 0;
   for (const slug of slugs) {
-    const outPath = path.join(outDir, `${slug.replace(/[^A-Za-z0-9_-]/g, '_')}.json`);
+    const outPath = outPathFor(outDir, slug);
     if (fs.existsSync(outPath)) { ok++; continue; } // resume: already scraped, skip the fetch
     try {
       const wt = await fetchWikitext(slug, brand);

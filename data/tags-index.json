@@ -903,5 +903,162 @@
         }
       }
     }
+  },
+  "ma": {
+    "regions": {
+      "Japanese": {
+        "total": 25,
+        "makes": {
+          "Honda": 8,
+          "Datsun": 1,
+          "Mazda": 1,
+          "Subaru": 2,
+          "Toyota": 7,
+          "Mitsubishi": 1,
+          "Nissan": 2,
+          "Lexus": 2,
+          "Suzuki": 1
+        }
+      },
+      "American": {
+        "total": 140,
+        "makes": {
+          "Ford": 34,
+          "Chevrolet": 42,
+          "Studebaker": 1,
+          "Buick": 4,
+          "Chrysler": 7,
+          "Cadillac": 8,
+          "Pontiac": 7,
+          "Dodge": 16,
+          "Plymouth": 4,
+          "GMC": 2,
+          "Oldsmobile": 1,
+          "Hummer": 7,
+          "Jeep": 7
+        }
+      },
+      "European": {
+        "total": 99,
+        "makes": {
+          "Lamborghini": 14,
+          "Volkswagen": 16,
+          "Opel": 4,
+          "Audi": 5,
+          "BMW": 10,
+          "Porsche": 16,
+          "Ferrari": 9,
+          "Renault": 2,
+          "Jaguar": 4,
+          "Mini": 4,
+          "Mercedes-Benz": 12,
+          "Peugeot": 1,
+          "Lola": 1,
+          "Volvo": 1
+        }
+      }
+    },
+    "themes": {
+      "Supercar": {
+        "total": 25,
+        "makes": {
+          "Honda": 2,
+          "Lamborghini": 14,
+          "Ferrari": 9
+        }
+      },
+      "JDM": {
+        "total": 13,
+        "makes": {
+          "Honda": 6,
+          "Mazda": 1,
+          "Subaru": 1,
+          "Toyota": 3,
+          "Mitsubishi": 1,
+          "Nissan": 1
+        }
+      },
+      "Muscle": {
+        "total": 26,
+        "makes": {
+          "Ford": 10,
+          "Pontiac": 3,
+          "Dodge": 6,
+          "Chevrolet": 3,
+          "Plymouth": 2,
+          "Buick": 1,
+          "Ferrari": 1
+        }
+      },
+      "Fantasy": {
+        "total": 7,
+        "makes": {}
+      }
+    },
+    "eras": {
+      "1930s": {
+        "total": 5,
+        "makes": {
+          "Ford": 4,
+          "Chevrolet": 1
+        }
+      },
+      "1950s": {
+        "total": 12,
+        "makes": {
+          "Studebaker": 1,
+          "Chevrolet": 7,
+          "Buick": 1,
+          "Chrysler": 1,
+          "Ford": 2
+        }
+      },
+      "1960s": {
+        "total": 14,
+        "makes": {
+          "Chevrolet": 4,
+          "Ford": 3,
+          "Cadillac": 1,
+          "Pontiac": 2,
+          "Lamborghini": 1,
+          "Volkswagen": 2,
+          "Dodge": 1
+        }
+      },
+      "1970s": {
+        "total": 6,
+        "makes": {
+          "Chevrolet": 1,
+          "Ford": 2,
+          "Plymouth": 1,
+          "Opel": 1,
+          "Datsun": 1
+        }
+      },
+      "1980s": {
+        "total": 8,
+        "makes": {
+          "Chevrolet": 2,
+          "Pontiac": 1,
+          "Audi": 1,
+          "Buick": 1,
+          "BMW": 1,
+          "Porsche": 2
+        }
+      },
+      "1990s": {
+        "total": 18,
+        "makes": {
+          "Ford": 3,
+          "Ferrari": 5,
+          "Mazda": 1,
+          "Dodge": 3,
+          "Chevrolet": 3,
+          "Honda": 1,
+          "Porsche": 1,
+          "Mercedes-Benz": 1
+        }
+      }
+    }
   }
 }

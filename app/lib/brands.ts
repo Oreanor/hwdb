@@ -19,6 +19,7 @@ export const BRANDS: BrandInfo[] = [
   { key: 'hw', name: 'Hot Wheels', file: 'hw.json', base: 'https://hotwheels.fandom.com/wiki/', source: 'Hot Wheels Fandom' },
   { key: 'mb', name: 'Matchbox', file: 'mb.json', base: 'https://matchbox.fandom.com/wiki/', source: 'Matchbox Fandom' },
   { key: 'mj', name: 'Majorette', file: 'mj.json', base: 'https://majorette-model-cars.fandom.com/wiki/', source: 'Majorette Fandom' },
+  { key: 'ma', name: 'Maisto', file: 'ma.json', base: 'https://maisto.fandom.com/wiki/', source: 'Maisto Fandom' },
   { key: 'we', name: 'Welly', file: 'we.json', base: 'https://www.wellydiecast.com/', source: 'wellydiecast.com' },
 ];
 

@@ -1,7 +1,7 @@
 import 'next-auth';
 
-// Catalog brands: Hot Wheels, Matchbox, Majorette, Welly (see lib/brands.ts).
-export type Brand = 'hw' | 'mb' | 'mj' | 'we';
+// Catalog brands: Hot Wheels, Matchbox, Majorette, Maisto, Welly (see lib/brands.ts).
+export type Brand = 'hw' | 'mb' | 'mj' | 'ma' | 'we';
 
 export type CarDataItem = {
   y: string;

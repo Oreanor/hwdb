@@ -27,7 +27,7 @@ const FAVICON_SIZES = [16, 32, 64, 128];
 
 export const metadata: Metadata = {
   title: 'HWDB — die-cast model database',
-  description: 'Browse Hot Wheels, Matchbox, Majorette and Welly castings and variants, and keep your own collection.',
+  description: 'Browse Hot Wheels, Matchbox, Majorette, Maisto and Welly castings and variants, and keep your own collection.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
