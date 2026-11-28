@@ -96,6 +96,15 @@ const MAKES = [
   { make: 'Holden', region: 'Australian', aliases: ['Holden'], infer: ['Commodore', 'Monaro', 'Torana'], models: ['Commodore', 'Monaro', 'Torana', 'Maloo', 'Ute'] },
   { make: 'Hyundai', region: 'Korean', aliases: ['Hyundai'], infer: ['Veloster'], models: ['Veloster', 'Genesis', 'Tiburon', 'i30', 'Ioniq'] },
   { make: 'Kia', region: 'Korean', aliases: ['Kia'], infer: ['Stinger'], models: ['Stinger', 'Soul'] },
+  // Makes first needed by Maisto (also present in Matchbox / Majorette).
+  { make: 'Citroën', region: 'European', aliases: ['Citroën', 'Citroen'], infer: ['2CV', 'DS19', 'DS 19'], models: ['2CV', 'C3', 'C4', 'Xsara', 'Picasso', 'DS', 'Traction Avant', 'H Van', 'SM'] },
+  { make: 'Saab', region: 'European', aliases: ['Saab'], infer: [], models: ['9-3', '9-5', '900', '9X'] },
+  { make: 'Smart', region: 'European', aliases: ['Smart Fortwo', 'Smart ForTwo', 'Smart Car'], infer: ['Fortwo', 'ForTwo'], models: ['Fortwo', 'ForTwo'] },
+  { make: 'Trabant', region: 'European', aliases: ['Trabant'], infer: [], models: ['601'] },
+  { make: 'Scion', region: 'Japanese', aliases: ['Scion'], infer: [], models: ['xB', 'tC', 'FR-S', 'xD'] },
+  { make: 'Infiniti', region: 'Japanese', aliases: ['Infiniti'], infer: [], models: ['QX56', 'G35', 'Q50', 'FX'] },
+  { make: 'Saturn', region: 'American', aliases: ['Saturn'], infer: [], models: ['CV1', 'Sky', 'Ion'] },
+  { make: 'AM General', region: 'American', aliases: ['AM General'], infer: ['Humvee', 'HMMWV'], models: ['Humvee', 'HMMWV'] },
 ];
 
 // HW original / fantasy castings (not based on a real production car).

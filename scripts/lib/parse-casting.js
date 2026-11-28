@@ -172,19 +172,39 @@ function parseTable(block) {
 }
 
 // First prose paragraph of the Description section (fallback: page intro).
-function extractDescription(wikitext) {
+function extractDescription(wikitext, title) {
   let body = wikitext;
   const sec = /==\s*'*\s*Description\s*'*\s*==\s*([\s\S]*?)(?:\n==|$)/i.exec(wikitext);
   if (sec) {
     body = sec[1];
   } else {
-    // text between the infobox and the first section header
-    const after = wikitext.indexOf('}}');
+    // text between the infobox and the first section header (the infobox end
+    // found brace-balanced, so a nested {{PAGENAME}} doesn't end it early)
+    const box = castingInfobox(wikitext);
+    const after = box ? wikitext.indexOf(box[1]) + box[1].length : wikitext.indexOf('}}');
     const head = wikitext.search(/\n==/);
     if (after >= 0) body = wikitext.slice(after + 2, head > after ? head : undefined);
   }
-  body = body.replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[Category:[^\]]*\]\]/gi, '');
-  const para = body.split(/\n\s*\n/).map((p) => p.trim()).find((p) => p.length > 0) || '';
+  if (title) body = body.replace(/\{\{\s*PAGENAME\s*\}\}/g, title.replace(/_/g, ' '));
+  body = body
+    .replace(/\{\{[^{}]*\}\}/g, '')
+    .replace(/\[\[Category:[^\]]*\]\]/gi, '')
+    // Versions tables, galleries and bare images are not prose (Maisto pages
+    // often have no intro, so the fallback would otherwise grab the table).
+    .replace(/\{\|[\s\S]*?\n\|\}/g, '')
+    .replace(/<gallery[^>]*>[\s\S]*?<\/gallery>/gi, '')
+    .replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, '')
+    .replace(/\[https?:\/\/[^\s\]]+\s*([^\]]*)\]/g, '$1'); // [url label] -> label
+  // Boilerplate intros ("... was released in the following 1/64 variants.",
+  // "... has come out in the following 1/64 scale versions:"; the wiki also
+  // spells it "relased") carry no info.
+  const BOILERPLATE = /^[^.]*\b(?:rel\w*sed|come out|produced) in the following\b[^.]*?(?:variants|versions)\s*[.:]?$/i;
+  const isProse = (p) => p.length > 0 && !/^(?:\{\||\||!|=|File:|Image:|<)/i.test(p) && !BOILERPLATE.test(p);
+  const para =
+    body
+      .split(/\n\s*\n/)
+      .map((p) => p.split('{|')[0].trim()) // a table glued to the paragraph
+      .find(isProse) || '';
   const { text } = cleanCell(para);
   return text;
 }
@@ -267,7 +287,7 @@ function castingInfobox(wikitext) {
   return null;
 }
 
-function parseCasting(wikitext, brand = HW) {
+function parseCasting(wikitext, brand = HW, title) {
   // top-level info from the {{casting|...}} infobox
   const info = {};
   const m = castingInfobox(wikitext);
@@ -368,7 +388,7 @@ function parseCasting(wikitext, brand = HW) {
   return {
     designer: cleanCell(info.designer || '').text || undefined,
     number: cleanCell(info.number || '').text || undefined,
-    description: extractDescription(wikitext) || undefined,
+    description: extractDescription(wikitext, title) || undefined,
     variants,
     totalMismatch,
     hadRowspan,

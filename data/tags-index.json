@@ -907,7 +907,7 @@
   "ma": {
     "regions": {
       "Japanese": {
-        "total": 25,
+        "total": 28,
         "makes": {
           "Honda": 8,
           "Datsun": 1,
@@ -916,15 +916,17 @@
           "Toyota": 7,
           "Mitsubishi": 1,
           "Nissan": 2,
+          "Scion": 2,
+          "Infiniti": 1,
           "Lexus": 2,
           "Suzuki": 1
         }
       },
       "American": {
-        "total": 140,
+        "total": 144,
         "makes": {
           "Ford": 34,
-          "Chevrolet": 42,
+          "Chevrolet": 43,
           "Studebaker": 1,
           "Buick": 4,
           "Chrysler": 7,
@@ -934,26 +936,32 @@
           "Plymouth": 4,
           "GMC": 2,
           "Oldsmobile": 1,
+          "Saturn": 2,
           "Hummer": 7,
-          "Jeep": 7
+          "Jeep": 7,
+          "AM General": 1
         }
       },
       "European": {
-        "total": 99,
+        "total": 104,
         "makes": {
           "Lamborghini": 14,
           "Volkswagen": 16,
           "Opel": 4,
           "Audi": 5,
-          "BMW": 10,
+          "BMW": 9,
           "Porsche": 16,
           "Ferrari": 9,
+          "Citroën": 3,
           "Renault": 2,
           "Jaguar": 4,
           "Mini": 4,
           "Mercedes-Benz": 12,
           "Peugeot": 1,
+          "Saab": 1,
           "Lola": 1,
+          "Smart": 1,
+          "Trabant": 1,
           "Volvo": 1
         }
       }
@@ -989,10 +997,6 @@
           "Buick": 1,
           "Ferrari": 1
         }
-      },
-      "Fantasy": {
-        "total": 7,
-        "makes": {}
       }
     },
     "eras": {
@@ -1014,7 +1018,7 @@
         }
       },
       "1960s": {
-        "total": 14,
+        "total": 15,
         "makes": {
           "Chevrolet": 4,
           "Ford": 3,
@@ -1022,14 +1026,15 @@
           "Pontiac": 2,
           "Lamborghini": 1,
           "Volkswagen": 2,
-          "Dodge": 1
+          "Dodge": 1,
+          "Trabant": 1
         }
       },
       "1970s": {
-        "total": 6,
+        "total": 5,
         "makes": {
           "Chevrolet": 1,
-          "Ford": 2,
+          "Ford": 1,
           "Plymouth": 1,
           "Opel": 1,
           "Datsun": 1
@@ -1047,13 +1052,13 @@
         }
       },
       "1990s": {
-        "total": 18,
+        "total": 19,
         "makes": {
+          "Chevrolet": 4,
           "Ford": 3,
           "Ferrari": 5,
           "Mazda": 1,
           "Dodge": 3,
-          "Chevrolet": 3,
           "Honda": 1,
           "Porsche": 1,
           "Mercedes-Benz": 1

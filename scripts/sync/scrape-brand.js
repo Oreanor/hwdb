@@ -76,7 +76,7 @@ async function main() {
     if (fs.existsSync(outPath)) { ok++; continue; } // resume: already scraped, skip the fetch
     try {
       const wt = await fetchWikitext(slug, brand);
-      const r = parseCasting(wt, brand);
+      const r = parseCasting(wt, brand, slug);
       // Same shape as a casting record, with the brand stamp up front.
       const rec = {
         brand: brand.key,
