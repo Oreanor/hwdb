@@ -49,4 +49,11 @@ export const fetchFieldOptions = (field: string, brand?: string) =>
 
 // Welcome screen: browse index (category -> makes) and per-brand catalog sizes.
 export const fetchTagsIndex = () => apiJson<BrandTagsIndex>('/api/tags');
-export const fetchStats = () => apiJson<BrandStats>('/api/stats');
+// Fetched once per page load and shared (welcome screen + year picker); a
+// failed fetch is dropped so the next caller retries.
+let statsPromise: Promise<BrandStats> | null = null;
+export const fetchStats = () =>
+  (statsPromise ??= apiJson<BrandStats>('/api/stats').catch((err) => {
+    statsPromise = null;
+    throw err;
+  }));

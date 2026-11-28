@@ -18,6 +18,7 @@ import {
   fetchVariantsByIds,
   fetchSeriesCars,
   fetchYearCars,
+  fetchStats,
 } from '../services/carService';
 import { addToCollection, getCollection, removeFromCollection } from '../services/collectionService';
 import { usePersistedState } from './usePersistedState';
@@ -335,11 +336,24 @@ export function useAppNavigation() {
     [userId, collection]
   );
 
-  // Year picker options: the open casting's own years, or every year.
-  const availableYears = useMemo(
-    () => (selectedModel ? [...new Set(selectedModel.d.flatMap((v) => variantYears(v.y)))].sort() : ALL_YEARS),
-    [selectedModel]
-  );
+  // Years each brand's catalog actually covers (from /api/stats).
+  const [brandYears, setBrandYears] = useState<Record<string, string[]> | null>(null);
+  useEffect(() => {
+    fetchStats().then(
+      (s) => setBrandYears(Object.fromEntries(Object.entries(s).map(([b, v]) => [b, v.years]))),
+      (err) => console.error(err)
+    );
+  }, []);
+
+  // Year picker options: the open casting's own years, else the years the
+  // selected base has data for (all bases: their union). ALL_YEARS only until
+  // the stats arrive.
+  const availableYears = useMemo(() => {
+    if (selectedModel) return [...new Set(selectedModel.d.flatMap((v) => variantYears(v.y)))].sort();
+    if (!brandYears) return ALL_YEARS;
+    if (selectedBrand !== 'all') return brandYears[selectedBrand] ?? ALL_YEARS;
+    return [...new Set(Object.values(brandYears).flat())].sort();
+  }, [selectedModel, brandYears, selectedBrand]);
 
   return {
     // top panel

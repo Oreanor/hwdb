@@ -43,8 +43,9 @@ export type CarData = {
   sOth?: boolean; // casting has >=1 non-1:64 (other-scale) variant
 };
 
-// Per-brand catalog sizes, served by /api/stats for the welcome screen.
-export type BrandStats = Record<string, { castings: number; variants: number }>;
+// Per-brand catalog sizes (welcome screen) and the years that brand's variants
+// actually cover, oldest first (the year picker), served by /api/stats.
+export type BrandStats = Record<string, { castings: number; variants: number; years: string[] }>;
 
 export type SortConfig = {
   field: string;
